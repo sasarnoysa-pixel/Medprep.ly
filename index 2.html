@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Medprep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="#home"><img src="images/coat.jpg" alt=""><span>Medprep</span></a><nav id="nav"><a href="#home">Subjects</a><a href="#notebook">Notebook</a></nav></header>
+<main id="app"></main>
+<footer>Made for two. Tick it off, one chapter at a time.</footer>
+</div>
+<script>
+const I={coat:'images/coat.jpg',histo:'images/histo.jpg',desk:'images/desk.jpg',nb:'images/nb.webp'};
+const PG={
+ "bio": [
+  "images/exams/bio-1.jpg",
+  "images/exams/bio-2.jpg",
+  "images/exams/bio-3.jpg",
+  "images/exams/bio-4.jpg"
+ ],
+ "bot1": [
+  "images/exams/bot1-1.jpg",
+  "images/exams/bot1-2.jpg"
+ ],
+ "chem": [
+  "images/exams/chem-1.jpg",
+  "images/exams/chem-2.jpg",
+  "images/exams/chem-3.jpg",
+  "images/exams/chem-4.jpg",
+  "images/exams/chem-5.jpg",
+  "images/exams/chem-6.jpg"
+ ],
+ "stat": [
+  "images/exams/stat-1.jpg",
+  "images/exams/stat-2.jpg",
+  "images/exams/stat-3.jpg",
+  "images/exams/stat-4.jpg",
+  "images/exams/stat-5.jpg",
+  "images/exams/stat-6.jpg",
+  "images/exams/stat-7.jpg"
+ ],
+ "bot26": [
+  "images/exams/bot26-1.jpg",
+  "images/exams/bot26-2.jpg",
+  "images/exams/bot26-3.jpg",
+  "images/exams/bot26-4.jpg",
+  "images/exams/bot26-5.jpg",
+  "images/exams/bot26-6.jpg",
+  "images/exams/bot26-7.jpg",
+  "images/exams/bot26-8.jpg",
+  "images/exams/bot26-9.jpg"
+ ],
+ "phy": [
+  "images/exams/phy-1.jpg",
+  "images/exams/phy-2.jpg",
+  "images/exams/phy-3.jpg",
+  "images/exams/phy-4.jpg",
+  "images/exams/phy-5.jpg",
+  "images/exams/phy-6.jpg",
+  "images/exams/phy-7.jpg",
+  "images/exams/phy-8.jpg",
+  "images/exams/phy-9.jpg",
+  "images/exams/phy-10.jpg",
+  "images/exams/phy-11.jpg",
+  "images/exams/phy-12.jpg",
+  "images/exams/phy-13.jpg"
+ ]
+};
+const PK=['bio','bot1','bot26','chem','stat','phy'];
+const S=[
+{id:'biostatistics',n:'Biostatistics',img:'images/stat.webp',u:'Chapter',c:['Introduction and scale of measurement','Summarizing data','Measures of central tendency (location)','Measures of dispersion (variation)','Basic concepts of probability','Probability distributions','Sampling distributions','Statistical inference','Categorical data analysis','Applications on contingency tables and measures of association','Diagnosis tests and ROC curves','Simple linear correlation and regression','Analysis of variance (ANOVA)'],k:[1,2,3,4,5,6,7,8,9,10,11,12,13]},
+{id:'botany',n:'Botany',img:'images/bot.webp',c:['Introduction to plants and botany','Cells, tissue, multicellularity, the cell cycle, and the life cycle','Tissue system of the plant body','Organs and organ systems: plant root and plant leaf','Organs: flowers, fruits, fertilization, embryo development and germination','Photosynthesis and respiration','Plant secondary metabolites as defense, regulators, and primary metabolites','Microbiology: bacteriology, mycology, phycology'],k:[1,2,3,4,5,6,7,8]},
+{id:'physics',n:'Physics',img:'images/phy.webp',c:['Measurements and problem solving','Kinematics: description of motion','Motion in two dimensions','Force and motion','Work and energy','Solids and fluids','Temperature and kinetic theory','Heat','Vibration and waves','Sound','Electric charge, forces, and fields','Electric potential energy and capacitance','Reflection and refraction of light','Mirrors and lenses'],k:[1,2,3,4,5,9,10,11,13,14,15,16,22,23]},
+{id:'biology',n:'Biology',img:'images/bio.webp',c:['Introduction to biology','Cytology','The cell cycle','Embryology','Tissue','Energy and metabolism','Body planes','Homeostasis','The circulatory system','Immune system','The heart','Animal nutrition and the digestive system','Nervous system','Neurons and action potential','Muscular system','The endocrine system','Genetics'],k:[1,2,3,4,5,6,8,9,10,11,12,14,15,16,17,19,20]},
+{id:'chemistry',n:'Chemistry',img:'images/chem.webp',u:'Part',c:['Organic chemistry','Inorganic chemistry','Analytical chemistry','Physical chemistry']},
+{id:'english',n:'English',img:'images/eng.webp',u:'Unit',c:['Unit one','Unit two','Unit three','Unit four','Unit five','Unit six']}];
+const BK='BCDACBDDABBBDCADBACABCDABBDBAD';
+const E=[
+{s:'biology',t:'Final exam, premedical biology',n:'60 questions: true or false, then multiple choice'},
+{s:'botany',t:'Chapter 1 quiz',n:'25 questions: 15 multiple choice, 10 true or false'},
+{s:'botany',t:'General botany final 2026',n:'60 questions',key:'FTTFTTFTTFTTTFTFFFFTTTTFFFFTFF'+BK},
+{s:'chemistry',t:'Midterm 2007',n:'40 questions, analytical and organic parts'},
+{s:'biostatistics',t:'Midterm 2007',n:'20 questions, two marks each'},
+{s:'physics',t:'Solved physics exam',n:'30 multiple choice questions',key:'DBDCBDCCDBBCADDDCBABACACACBABC',note:'Question 18 (wheat field wave) is marked longitudinal in the source file. Many textbooks call it transverse, so double check it.'}];
+const P=[
+['Roots sense gravity with their root hairs.',0,'The root cap senses gravity, not the root hairs.'],
+['Noncompetitive inhibitors sit in the active site and compete with the substrate.',0,'That describes competitive inhibition. Noncompetitive inhibitors bind an allosteric site.'],
+['Terpenes are generally water-insoluble and are classified by their number of isoprene units.',1,'They are lipophilic, built from five-carbon isoprene units.'],
+['Myrosinase turns glucosinolates into toxic isothiocyanates when plant tissue is damaged.',1,'Correct. This is a classic plant defense reaction.'],
+['CAM plants fix CO₂ during the day and release it at night.',0,'It is reversed: fixed at night, released during the day.'],
+['Archaea have peptidoglycan in their cell walls.',0,'Archaea lack peptidoglycan, which is why beta-lactams do not work on them.'],
+['Cyclic photophosphorylation involves only photosystem I.',1,'Electrons cycle back to PSI, with no NADP⁺ reduction and no water splitting.'],
+['The surviving megaspore forms the embryo sac by meiosis.',0,'It divides by mitosis. Meiosis already happened to make the megaspores.']];
+const ld=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let done=ld('mp-done'),bad=ld('mp-bad'),pi=0,pl=P.map((_,i)=>i),score=0,ans=false;
+const cnt=s=>s.c.filter((_,i)=>done[s.id+i]).length;
+const orb=(img,p)=>`<div class="orb"><img src="${img}" alt=""><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="46"/><circle class="bar" cx="50" cy="50" r="46" stroke-dasharray="${(p*289).toFixed(1)} 289"/></svg></div>`;
+const $=document.getElementById('app');
+function home(){
+$.innerHTML=`<section class="hero"><div><h1>Medprep</h1><p>Your chapters, your exams, and one soft place to keep track.</p></div><div class="cluster"><img class="c1" src="${I.coat}" alt=""><img class="c2" src="${I.histo}" alt=""><img class="c3" src="${I.desk}" alt=""></div></section>
+<p class="hint">Tap a folder to see what’s inside, or the notebook for past exam questions.</p><div class="grid">${S.map(s=>`<a class="sub" href="#${s.id}"><img class="fold" src="${s.img}" alt="${s.n} folder"><b>${s.n}</b><small>${cnt(s)} of ${s.c.length} done</small><i class="pb"><u style="width:${cnt(s)/s.c.length*100}%"></u></i></a>`).join('')}<a class="sub" href="#notebook"><img class="fold nbk" src="${I.nb}" alt="Notebook"><b>Notebook</b><small>Past exam questions</small></a></div>`}
+function subject(s){
+const n=cnt(s),u=s.u||'Chapter';
+$.innerHTML=`<div class="head"><img class="fold" src="${s.img}" alt=""><div><h2>${s.n}</h2><p>${n} of ${s.c.length} ${s.id==='chemistry'?'parts':s.id==='english'?'units':'chapters'} done</p></div></div>
+<div class="sheet">${s.c.map((c,i)=>`<button class="row" data-i="${i}" aria-pressed="${!!done[s.id+i]}"><span class="box">${done[s.id+i]?'✓':''}</span><span>${s.k?`Chapter ${s.k[i]}: `:u==='Part'?'':''}${c}</span></button>`).join('')}</div>
+<p class="note">Exams for this subject live in the <a href="#notebook" style="text-decoration:underline">notebook</a>.</p>`;
+$.querySelectorAll('.row').forEach(b=>b.onclick=()=>{const k=s.id+b.dataset.i;done[k]=!done[k];if(!done[k])delete done[k];sv('mp-done',done);subject(s)})}
+function nbook(){
+const nm=id=>S.find(s=>s.id===id).n;
+$.innerHTML=`<div class="head"><img class="fold nbk" src="${I.nb}" alt=""><div><h2>Notebook</h2><p>Open an exam to see its questions.</p></div></div>
+<div class="sheet">${E.map((e,j)=>`<details class="exam" data-j="${j}"><summary><span><b>${nm(e.s)}: ${e.t}</b><small>${e.n}</small></span><span class="tag ${e.key?'y':''}">${e.key?'Answer key':'Key coming'}</span></summary>${e.key?`<div class="key">${[...e.key].map((a,i)=>`<span>${i+1} <b>${a}</b></span>`).join('')}</div>${e.note?`<p class="note">${e.note}</p>`:''}`:'<p class="note">A typed answer key is coming soon.</p>'}<div class="pages"></div></details>`).join('')}</div>
+<h3 style="margin:26px 0 12px;font-size:28px">Practice: true or false</h3><div class="sheet" id="pr"></div>`;
+$.querySelectorAll('.exam').forEach(d=>d.addEventListener('toggle',()=>{const bx=d.querySelector('.pages');if(d.open&&!bx.children.length)bx.innerHTML=PG[PK[d.dataset.j]].map((u,n)=>`<img src="${u}" alt="Exam page ${n+1}" loading="lazy">`).join('')}));
+practice()}
+function practice(){
+const el=document.getElementById('pr');
+if(pi>=pl.length){el.innerHTML=`<p class="q">You got ${score} of ${pl.length}.</p><div class="tf"><button class="btn fill" id="again">Start again</button>${Object.keys(bad).length?'<button class="btn" id="mis">Practice my mistakes</button>':''}</div>`;
+el.querySelector('#again').onclick=()=>{pl=P.map((_,i)=>i);pi=0;score=0;practice()};
+const m=el.querySelector('#mis');if(m)m.onclick=()=>{pl=Object.keys(bad).map(Number);pi=0;score=0;practice()};return}
+const q=P[pl[pi]];ans=false;
+el.innerHTML=`<div class="meta"><span>Question ${pi+1} of ${pl.length}</span><span>${Object.keys(bad).length} saved mistakes</span></div><p class="q">${q[0]}</p><div class="tf"><button class="btn" data-a="1">True</button><button class="btn" data-a="0">False</button></div><div id="fb"></div>`;
+el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(ans)return;ans=true;const ok=+b.dataset.a===q[1];
+if(ok){score++;delete bad[pl[pi]]}else bad[pl[pi]]=1;sv('mp-bad',bad);
+el.querySelectorAll('[data-a]').forEach(x=>x.disabled=true);
+el.querySelector('#fb').innerHTML=`<div class="fb ${ok?'':'bad'}"><b>${ok?'Right.':'Not quite.'}</b> ${q[2]}</div><p><button class="btn fill" id="nx">Next question</button></p>`;
+el.querySelector('#nx').onclick=()=>{pi++;practice()}})}
+function route(){
+const h=location.hash.slice(1)||'home',s=S.find(x=>x.id===h);
+document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+(h==='notebook'?'notebook':'home')));
+if(h==='notebook')nbook();else if(s)subject(s);else home();window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
